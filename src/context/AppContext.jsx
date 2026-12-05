@@ -2466,9 +2466,6 @@ export function AppProvider({ children }) {
         ]);
       }
 
-      const targetPrintedItem = printedItems.find((p) => p.id === newPrintedItemId);
-      const targetItemName = targetPrintedItem?.name || existingSale.item_name;
-
       // 10. Update printed_sales row
       const { error: updSaleErr } = await supabase
         .from("printed_sales")
@@ -2476,7 +2473,6 @@ export function AppProvider({ children }) {
           customer_id: updatedSale.customer_id !== undefined ? updatedSale.customer_id : existingSale.customer_id,
           sale_date: updatedSale.sale_date || existingSale.sale_date,
           printed_item_id: newPrintedItemId,
-          item_name: targetItemName,
           quantity: newQty,
           sale_price: newPrice,
           line_total: lineTotal,
